@@ -1,0 +1,35 @@
+D21 BCI Competition IV 2a 复现 —— 数据来源、第三方组件与署名说明
+
+本仓库的代码以 MIT 许可发布，见 LICENSE。以下说明与代码许可无关，
+是数据与第三方组件的来源与署名要求。
+
+## 1 数据（不随本仓库分发）
+
+本仓库不分发任何原始数据、滤波后的数据或 epoch 派生数据；数据由使用者
+按 README 的说明自行下载，脚本只按相对路径读取。
+
+- BCI Competition IV 数据集 2a（BNCI2014-001）：9 名被试 × 2 个 session，
+  22 个 EEG 通道，250 Hz。下载源 https://lampx.tugraz.at/~bci/database/001-2014/ ，
+  经 MOABB 的 BNCI2014_001 加载器读取。本仓库记录的许可为 CC BY-ND 4.0
+  （见 CROSS_DATASET_FEASIBILITY.md 的 B1 表）；因此本仓库不分发原始数据
+  及其派生数据。
+- Wang2025（ZJU-MI-EEG 的 MI4 子集）：15 名被试 × 2 天，从 62 通道中按名称
+  选 2a 的 22 个电极，256 Hz。上游 https://huggingface.co/datasets/Jiaheng-Wang/ZJU-MI-EEG ，
+  许可 ODC-By 1.0（上游仓库声明，见 CROSS_DATASET_FEASIBILITY.md 的 B2 节）。
+  若再分发该数据集或其派生数据，需按该许可署名。
+
+## 2 第三方软件
+
+脚本依赖 moabb、mne、numpy、scipy、pandas、scikit-learn、pyriemann、matplotlib
+等第三方软件，版本见 requirements.txt。这些软件各自按其许可条款发布；本仓库
+不包含它们的源码，也不改变它们的许可。
+
+## 3 结果与协议
+
+results/ 下的数字可由 scripts/ 下的脚本在上述环境下重算；各 *_PROTOCOL.md
+在结果产生之前固定，结果产生后未再修改。协议与结果的先后顺序见 README 的
+「溯源说明」一节。
+
+## 4 引用
+
+引用本仓库请使用 CITATION.cff。

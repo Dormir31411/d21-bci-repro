@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "D21 BCI Competition IV 2a reproduction: CSP+LDA, Riemannian MDM and tangent space baselines"
+type: software
+version: 1.2
+date-released: 2026-12-15
+license: MIT
+authors:
+  - family-names: Jing
+    given-names: Zhixuan
+keywords:
+  - brain-computer interface
+  - motor imagery
+  - BCI Competition IV 2a
+  - BNCI2014-001
+  - reproducibility
+abstract: "Reproduction of three motor-imagery baselines (CSP+LDA, Riemannian MDM, tangent space + logistic regression) on BCI Competition IV 2a (BNCI2014-001), with cross-session and leave-one-subject-out protocols, error analysis, a six class-pair binary re-check, a matched subject-swap diagnosis, and a cross-dataset check on Wang2025; a read-only feasibility check of a pretrained EEG foundation model is included, with the decision not to run it."
