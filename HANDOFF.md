@@ -50,23 +50,23 @@ numpy 2.5.5   scipy 1.18.1   pandas 3.1.1    matplotlib 3.11.2
 
 | 脚本 | 作用 | 耗时 |
 |---|---|---|
-| `w1_2_download.py` | 下载被试 1 的数据 | 11 s（92 MB） |
-| `w1_3_structure.py` | 打印数据结构（Raw → epochs） | 40 s |
-| `w1_4_plots.py` | ERP + PSD 两张图 | 60 s |
-| `w2_1_csp_lda.py` | CSP+LDA 单被试全流程 | 17 s |
-| `w2_2_all_subjects.py` | CSP+LDA × 9 被试；`--subjects 1-9 / 3-9 / 1,4,7` | 每个 17 s |
-| `w2_3_diagnose.py` | 每个被试加算 1test 内 5 折 CV 参考值，与跨 session 表现作描述性比较 | 2 min |
-| `w2_4_summary_plot.py` | 图 3（9 人柱状 + 合并混淆） | 3 min |
-| `w3_0_peek.py` | 被试 1 的类间/类内黎曼距离表 | 5 s |
-| `w3_1_mdm.py` | MDM 单被试 | 5 s |
-| `w3_2_tangent.py` | 切空间+LogReg 单被试 | 6 s |
-| `w3_3_all_subjects.py` | 三方法 × 9 被试（同一划分、同一 gap 定义） | 6 s/人 |
-| `w3_4_confusion.py` | 图 4（被试 1 三方法混淆矩阵） | 1 min |
-| `w4_1_loso.py` | 留一被试（8 人训练 → 第 9 人） | 10 s/人 |
-| `w4_2_error_analysis.py` | 互误最突出的类别对（双脚 vs 舌头）专项 | 3 min |
-| `w5_matched_gap.py` | 训练量匹配敏感性分析；9 被试 × 10 次分层子采样 | 约 15 min |
+| `scripts/w1_2_download.py` | 下载被试 1 的数据 | 11 s（92 MB） |
+| `scripts/w1_3_structure.py` | 打印数据结构（Raw → epochs） | 40 s |
+| `scripts/w1_4_plots.py` | ERP + PSD 两张图 | 60 s |
+| `scripts/w2_1_csp_lda.py` | CSP+LDA 单被试全流程 | 17 s |
+| `scripts/w2_2_all_subjects.py` | CSP+LDA × 9 被试；`--subjects 1-9 / 3-9 / 1,4,7` | 每个 17 s |
+| `scripts/w2_3_diagnose.py` | 每个被试加算 1test 内 5 折 CV 参考值，与跨 session 表现作描述性比较 | 2 min |
+| `scripts/w2_4_summary_plot.py` | 图 3（9 人柱状 + 合并混淆） | 3 min |
+| `scripts/w3_0_peek.py` | 被试 1 的类间/类内黎曼距离表 | 5 s |
+| `scripts/w3_1_mdm.py` | MDM 单被试 | 5 s |
+| `scripts/w3_2_tangent.py` | 切空间+LogReg 单被试 | 6 s |
+| `scripts/w3_3_all_subjects.py` | 三方法 × 9 被试（同一划分、同一 gap 定义） | 6 s/人 |
+| `scripts/w3_4_confusion.py` | 图 4（被试 1 三方法混淆矩阵） | 1 min |
+| `scripts/w4_1_loso.py` | 留一被试（8 人训练 → 第 9 人） | 10 s/人 |
+| `scripts/w4_2_error_analysis.py` | 互误最突出的类别对（双脚 vs 舌头）专项 | 3 min |
+| `scripts/w5_matched_gap.py` | 训练量匹配敏感性分析；9 被试 × 10 次分层子采样 | 约 15 min |
 
-结果文件：`results\w2_csp_all_subjects.csv`、`w2_diagnose.csv`、`w3_three_methods.csv`、`w4_loso.csv`、`w4_feet_tongue.csv`、`w5_matched_gap.csv`、`w5_matched_gap_subject.csv`，以及 `results\w5_matched_gap.md`。
+结果文件：`results/w2_csp_all_subjects.csv`、`results/w2_diagnose.csv`、`results/w3_three_methods.csv`、`results/w4_loso.csv`、`results/w4_feet_tongue.csv`、`results/w5_matched_gap.csv`、`results/w5_matched_gap_subject.csv`，以及 `results/w5_matched_gap.md`。
 
 ---
 
@@ -287,7 +287,7 @@ V2b 对应“目标被试有无标签校准段”的适应性评估，不代表�
 
 ## 9. 已知未完成
 
-- 英文报告正文尚未写；已有完整中文工作稿 `report_zh.md`。
+- 英文报告正文已写：`report_en.md`；另有完整中文工作稿 `report_zh.md`。
 - v1 工程基线已整理：`README.md` 给出环境、数据目录与执行顺序，`requirements.txt` 固定依赖版本。
 - P2 剩两条诊断，不影响结论；六类别对（2026-12-11，见 `results/w4_class_pairs_summary.md`）与换人/换记录匹配（2026-12-15，见 `results/w4_matched_loso_summary.md`）已完成。仍未做的两条：被试 5 诊断（约 20 分钟）、被试 2 负 gap 稳定性（约 30 分钟）；清单见内部修订清单末尾「P2 下次怎么跑」（过程文件，不随本快照发布）。
 - 负 gap 共 5 个被试×方法组合：CSP 6、MDM 2/6、切空间 5/6；被试 2 的 MDM 最大（−0.076），被试 6 三方法全负（更系统性；诊断需另立任务，不并入上表）。

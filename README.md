@@ -1,8 +1,11 @@
 # D21 BCI Competition IV 2a 复现基线
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25278845.svg)](https://doi.org/10.5281/zenodo.25278845)
+
 本目录是 D21 项目的权威复现版本。内容包括 v1 基线（三个运动想象基线的跨 session 与留一被试 LOSO 评估、误差分析、训练量匹配的 W5 敏感性分析）、v2 与 v2b 黎曼重居中扩展、六类别对二分类复核、换人/换记录匹配诊断，以及跨数据集核验；另附一项预训练基础模型的只读可行性核验（结论为不做）。
 
 - 完整中文工作稿：`report_zh.md`
+- 英文报告：`report_en.md`
 - 数字与脚本对应关系：`HANDOFF.md`
 - 脚本：`scripts/`（24 个：v1 15 个（w1–w5）、v2 与 v2b 各 1 个、六类别对 1 个、换人/换记录匹配 1 个、跨数据集 5 个，见下文）
 - 当前结果：16 个 CSV 与 6 份 Markdown 汇总（v1 的 7 个 CSV；v2、v2b 各 1 个 CSV；六类别对 1 个；换人/换记录匹配 2 个；跨数据集 4 个；汇总含 v2、v2b、W5、六类别对、换人/换记录匹配、跨数据集各 1 份）
@@ -86,7 +89,7 @@ python scripts/v2_riemannian_recenter.py
 python scripts/v2b_calibration_recenter.py
 ```
 
-`w1_2_download.py` 仅显式下载被试 1；后续脚本会按需要下载其余被试。`w2_2_all_subjects.py` 还会额外生成 `results/w2_csp_all_subjects.json`，该文件不属于 v1 的 7 个基线 CSV。
+`scripts/w1_2_download.py` 仅显式下载被试 1；后续脚本会按需要下载其余被试。`scripts/w2_2_all_subjects.py` 还会额外生成 `results/w2_csp_all_subjects.json`，该文件不属于 v1 的 7 个基线 CSV。
 
 ## 结果核对
 
