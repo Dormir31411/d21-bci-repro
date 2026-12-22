@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite it using the metadata below."
 title: "D21 BCI Competition IV 2a reproduction: CSP+LDA, Riemannian MDM and tangent space baselines"
 type: software
-version: "1.3"
-date-released: "2026-12-16"
+version: "1.4"
+date-released: "2026-12-22"
 license: MIT
 identifiers:
   - type: doi
@@ -12,6 +12,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25278846
     description: "Version DOI of the archived snapshot v1.2 (2026-12-16)."
+  - type: doi
+    value: 10.5281/zenodo.25285307
+    description: "Version DOI of the archived snapshot v1.3 (2026-12-16)."
 authors:
   - family-names: Jing
     given-names: Zhixuan
@@ -22,4 +25,4 @@ keywords:
   - BCI Competition IV 2a
   - BNCI2014-001
   - reproducibility
-abstract: "Reproduction of three motor-imagery baselines (CSP+LDA, Riemannian MDM, tangent space + logistic regression) on BCI Competition IV 2a (BNCI2014-001), with cross-session and leave-one-subject-out protocols, error analysis, a six class-pair binary re-check, a matched subject-swap diagnosis, and a cross-dataset check on Wang2025; a read-only feasibility check of a pretrained EEG foundation model is included, with the decision not to run it."
+abstract: "Reproduction of three motor-imagery baselines (CSP+LDA, Riemannian MDM, tangent space + logistic regression) on BCI Competition IV 2a (BNCI2014-001), with cross-session and leave-one-subject-out protocols, error analysis, a six class-pair binary re-check, a matched subject-swap diagnosis, a cross-dataset check on Wang2025, and a pre-registered leave-one-subject-out recentering check on Wang2025 (15 subjects; v2b vs unaligned baseline +0.0388, p = 0.2423; direction consistent with 2a, not significant); a read-only feasibility check of a pretrained EEG foundation model is included, with the decision not to run it."

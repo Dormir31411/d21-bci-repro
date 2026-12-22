@@ -2,13 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25278845.svg)](https://doi.org/10.5281/zenodo.25278845)
 
-本目录是 D21 项目的权威复现版本。内容包括 v1 基线（三个运动想象基线的跨 session 与留一被试 LOSO 评估、误差分析、训练量匹配的 W5 敏感性分析）、v2 与 v2b 黎曼重居中扩展、六类别对二分类复核、换人/换记录匹配诊断，以及跨数据集核验；另附一项预训练基础模型的只读可行性核验（结论为不做）。
+本目录是 D21 项目的权威复现版本。内容包括 v1 基线（三个运动想象基线的跨 session 与留一被试 LOSO 评估、误差分析、训练量匹配的 W5 敏感性分析）、v2 与 v2b 黎曼重居中扩展、六类别对二分类复核、换人/换记录匹配诊断，以及跨数据集核验（含 Wang2025 上的留一被试重居中）；另附一项预训练基础模型的只读可行性核验（结论为不做）。
 
 - 完整中文工作稿：`report_zh.md`
 - 英文报告：`report_en.md`
 - 数字与脚本对应关系：`HANDOFF.md`
-- 脚本：`scripts/`（24 个：v1 15 个（w1–w5）、v2 与 v2b 各 1 个、六类别对 1 个、换人/换记录匹配 1 个、跨数据集 5 个，见下文）
-- 当前结果：16 个 CSV 与 6 份 Markdown 汇总（v1 的 7 个 CSV；v2、v2b 各 1 个 CSV；六类别对 1 个；换人/换记录匹配 2 个；跨数据集 4 个；汇总含 v2、v2b、W5、六类别对、换人/换记录匹配、跨数据集各 1 份）
+- 脚本：`scripts/`（25 个：v1 15 个（w1–w5）、v2 与 v2b 各 1 个、六类别对 1 个、换人/换记录匹配 1 个、跨数据集 6 个，见下文）
+- 当前结果：17 个 CSV 与 7 份 Markdown 汇总（v1 的 7 个 CSV；v2、v2b 各 1 个 CSV；六类别对 1 个；换人/换记录匹配 2 个；跨数据集 5 个；汇总含 v2、v2b、W5、六类别对、换人/换记录匹配各 1 份与跨数据集 2 份）
 - 图：`figs/`（6 张）
 
 ## 目录约定
@@ -43,7 +43,7 @@ python -m pip install -r requirements.txt
 
 首次下载数据需要联网。MOABB 使用上游下载源；原始数据不会随本仓库分发。
 
-跨数据集脚本（`scripts/xds_*.py`）不在 `bci` 环境里跑：`requirements.txt` 钉的 `moabb==1.7.2` 没有 `Wang2025` 加载器，需要另建独立 venv（`python -m venv`，不加 `--system-site-packages`），在其中本地安装 commit `555d14a` 的 moabb 源码包（装成 `moabb 1.8.0`）与 `mne 1.13.2`；不要在 `bci` 环境里升级 moabb。数据与镜像目录都落在仓库外（`%TEMP%\xds-smoke\data` 与 `MNE_DATASETS_WANG2025_PATH`），不随本仓库分发；本机当前网络状态下需要 SakuraCat 的增强模式（TUN）才能访问数据源。版本与运行参数见 `CROSS_DATASET_PROTOCOL.md` 的「运行约束」。
+跨数据集脚本（`scripts/xds_*.py`）不在 `bci` 环境里跑：`requirements.txt` 钉的 `moabb==1.7.2` 没有 `Wang2025` 加载器，需要另建独立 venv（`python -m venv`，不加 `--system-site-packages`），在其中本地安装 commit `555d14a` 的 moabb 源码包（装成 `moabb 1.8.0`）与 `mne 1.13.2`；不要在 `bci` 环境里升级 moabb。数据与镜像目录都落在仓库外的固定目录（独立 venv、原始数据与镜像根的位置见 `XDS_LOSO_PROTOCOL.md` 的「运行约束」），不随本仓库分发；本机当前网络状态下需要 SakuraCat 的增强模式（TUN）才能访问数据源。版本与运行参数见 `CROSS_DATASET_PROTOCOL.md` 的「运行约束」。
 
 ## 快速检查
 
@@ -122,7 +122,7 @@ v1 固定当前分析方法、划分、超参数和结果。后续协方差对�
 python scripts/v2_riemannian_recenter.py
 ```
 
-输出 `results/v2_recenter_subject.csv` 与 `results/v2_recenter_summary.md`，不覆盖 v1 结果。脚本先逐被试核对原 LOSO 切空间基线，不一致则停止。该实验使用目标 session 的无标签协方差进行预测前重居中，属于适应性/直推式评估；不能与原基线混称完全相同的部署场景。
+输出 `results/v2_recenter_subject.csv` 与 `results/v2_recenter_summary.md`，不覆盖 v1 结果。脚本先逐被试核对原 LOSO 切空间基线，不一致则停止。该实验使用目标 session 的无标签协方差进行预测前重居中，属于适应性/直推式评估，部署场景与原基线不同。
 
 ## V2b 扩展：仅用目标被试校准段重居中
 
@@ -158,3 +158,13 @@ python scripts/w4_4_matched_loso.py
 
 预设方案见 `CROSS_DATASET_PROTOCOL.md`，可行性见 `CROSS_DATASET_FEASIBILITY.md`。数据来自另一数据集，下载与摆放脚本（`scripts/xds_download.py`、`scripts/xds_place_subject.py`）及参数见这两份文档；输出 `results/xds_*.csv` 与 `results/xds_cross_day_summary.md`，不覆盖 v1 结果。
 
+
+## 跨数据集留一被试重居中（Wang2025）
+
+预设方案见 `XDS_LOSO_PROTOCOL.md`，独立运行命令为：
+
+```bat
+python scripts/xds_loso_recenter.py --subjects 1-15
+```
+
+镜像根由环境变量 `MNE_DATASETS_WANG2025_PATH` 或 `--mirror-root` 给出，位置见 `XDS_LOSO_PROTOCOL.md` 的「运行约束」。输出 `results/xds_loso_subject.csv` 与 `results/xds_loso_summary.md`，不覆盖 v1 结果。留出被试的参考均值只由自身 session "0" 的 400 条无标签协方差估计，属适应性评估；主检验为 v2b 相对未对齐基线的逐被试配对差（双侧符号翻转置换，穷举 32768）。
